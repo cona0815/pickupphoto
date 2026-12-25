@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!--
-  校園拾光 — 2026v61 (2026-11-20)　（原名：AI 照片篩選器）
+  校園拾光 — 2026v62 (2026-12-25)　（原名：AI 照片篩選器）
+  2026v62 (2026-12-25, build v219): 🧠 Gemma 優化 — 不下載聽聲音的部分（少 171 MB，約 3.2 GB）、只載入看圖＋文字（省顯示卡記憶體）、每張照片看 140 格（快約一倍）、一邊算一邊先讀下一張；
+                                   LINE／下載來的照片預設也依內容分（要另外放「↪ 轉傳」資料夾可以在分類項目打開）
   2026v61 (2026-11-20, build v218): 🧠 本機大模型分類 — Gemma 4 E2B（Google，Apache-2.0）在瀏覽器用顯示卡跑，照片不離開電腦；第一次下載約 3.4 GB（固定版本、邊下載邊比對 SHA-256）；
                                    「🏷 讓大模型分類」視窗：本機 Gemma 或分類總表貼給 Claude／Gemini；可設定相簿「依內容（AI）」整理時自動用 Gemma；用完放掉顯示卡記憶體
   2026v60 (2026-11-19, build v217): 🏷 AI 分類重新設計 — 學校 9 類、生活 9 類＋其他，每類有「給 AI 看的說明」（可改）；以前的細項放「更多項目」（預設關）；
@@ -267,7 +269,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="校園拾光">
-<title>校園拾光 2026v61 — 校園活動照片篩選・相簿庫・成果包</title>
+<title>校園拾光 2026v62 — 校園活動照片篩選・相簿庫・成果包</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -3312,7 +3314,7 @@ body:not(.gemini-naming) #btnOcr, body:not(.gemini-naming) .ocr-pin, body:not(.g
 <div class="header">
   <div class="header-top">
     <div class="logo">📸</div>
-    <h1>校園拾光 <span style="font-size:12px;font-weight:600;color:var(--text-dim);vertical-align:middle;margin-left:6px;font-family:var(--mono);letter-spacing:0;">2026v61 · 2026-11-20</span></h1>
+    <h1>校園拾光 <span style="font-size:12px;font-weight:600;color:var(--text-dim);vertical-align:middle;margin-left:6px;font-family:var(--mono);letter-spacing:0;">2026v62 · 2026-12-25</span></h1>
     <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
       <button class="hdr-chip" id="hdrStatus" onclick="openSettings('perf')" title="分析品質與 AI 人臉偵測（點此調整）"></button>
       <button class="btn-help-header guide-pulse" id="btnHelp" onclick="showManual();this.classList.remove('guide-pulse');" title="操作說明">❓</button>
@@ -3419,7 +3421,7 @@ body:not(.gemini-naming) #btnOcr, body:not(.gemini-naming) .ocr-pin, body:not(.g
         <tr class="warn"><td>Google 登入（同步到 Google Drive，選用）</td><td>Google 登入程式由 Google 隨時更新，無法鎖雜湊</td><td>只在按「同步到 Google Drive」時才載入；權限只有 drive.file。不用就不會載入</td></tr>
         <tr class="warn"><td>共用電腦</td><td>Gemini Key、最近整理記錄、分析快取存在這台電腦的瀏覽器</td><td>共用電腦用完請到「設定 → 儲存」清除，並刪除 Gemini Key</td></tr>
       </table>
-      <div class="pv-foot">本頁依 2026v61 程式逐項清點（2026-11-20）。網頁裡不含學校行事曆的日期資料。</div>
+      <div class="pv-foot">本頁依 2026v62 程式逐項清點（2026-12-25）。網頁裡不含學校行事曆的日期資料。</div>
     </div>
     <div class="modal-actions" style="margin-top:16px;">
       <button class="modal-btn confirm" onclick="document.getElementById('securityModal').classList.remove('show')">了解</button>
@@ -3862,7 +3864,7 @@ body:not(.gemini-naming) #btnOcr, body:not(.gemini-naming) .ocr-pin, body:not(.g
       <div style="background:rgba(77,171,247,0.12);border:1px solid var(--blue);border-radius:8px;padding:10px 12px;margin-bottom:8px;line-height:1.8;">
         頁首下方的<b>步驟列</b>就是流程：<b>匯入 → 整理方式 → 分析 → 命名 → 審核 → 匯出</b>。綠色勾是完成，亮起的是下一步；點任一步會跳到那裡。<br>
         畫面下方的<b>「下一步」提示</b>會告訴你要按哪裡，要按的地方會發光；按「帶我去」直接捲過去（不需要可以按「不要再提示」，⚙️ 設定 → 關於 可再打開）。<br>
-        <span style="font-size:11px;">本說明對應 2026v61（2026-11-20）。</span><br>
+        <span style="font-size:11px;">本說明對應 2026v62（2026-12-25）。</span><br>
         <a href="guide.html" target="_blank" rel="noopener" onclick="if (!/^https?:$/.test(location.protocol)) { event.preventDefault(); showToast('📖 圖文操作說明在校園拾光網站上：網址後面加 /guide.html'); }" style="display:inline-block;margin-top:6px;font-weight:700;color:var(--accent);">📖 看圖文操作說明（每一步都有畫面）→</a>
       </div>
       <div style="color:var(--accent);font-weight:700;font-size:14px;margin:16px 0 4px;display:flex;align-items:center;gap:6px;"><span class="step-num">1</span> 匯入照片</div>
@@ -4467,7 +4469,7 @@ body:not(.gemini-naming) #btnOcr, body:not(.gemini-naming) .ocr-pin, body:not(.g
 // proxies that read/write AppState fields, preserving backward
 // compatibility with ~140 existing functions during the transition.
 // ══════════════════════════════════════════════════════════════
-const APP_VERSION = '2026v61';
+const APP_VERSION = '2026v62';
 // 2026v58：學校版／生活版（生活版單檔把下面這行改成 'life'）
 const APP_EDITION_DEFAULT = 'school';
 const APP_EDITION = (() => { try { const q = new URLSearchParams(location.search).get('edition'); if (q === 'life' || q === 'school') return q; if (/^\/life(\/|\.html)?$/.test(location.pathname)) return 'life'; } catch (e) {} return APP_EDITION_DEFAULT; })();
@@ -4475,7 +4477,7 @@ const IS_LIFE = APP_EDITION === 'life';
 // 2026v51：本機時間的日期／時間字串（toISOString 是世界標準時間，台灣早上 8 點前會變成前一天）
 function localYmd(d = new Date()) { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
 function localStamp(len = 19, d = new Date()) { const p = n => String(n).padStart(2, '0'); return `${localYmd(d)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`.slice(0, len); }
-const APP_BUILD = 'v218';   // 內部建置號（補丁與測試用）
+const APP_BUILD = 'v219';   // 內部建置號（補丁與測試用）
 const APP_BUILD_DATE = '2026-10-28';
 const AppState = {
   // Core data
@@ -9321,8 +9323,7 @@ const GEM_FILES = {
   [GEM_BASE + 'tokenizer_config.json']: [18590, '175c298b7bedbe83b3f2d6eecdc1fc9058cb4ff6d9f115c5990bc82d96336b9e'],
   [GEM_BASE + 'chat_template.jinja']: [16317, '781d10940fbc44be40064b5d43a056fc486c84ceaa55538226368b57314132bf'],
   [GEM_BASE + 'tokenizer.json']: [19439251, '47bd35616c7c782aaca6ccf48c75f3461d5877170984b8836b375107d0a9f566'],
-  [GEM_BASE + 'onnx/audio_encoder_q4f16.onnx']: [260446, '5e0deb22791685c792d4b8e089deef9670fa4a4cecde434213d6a742e58fc3fa'],
-  [GEM_BASE + 'onnx/audio_encoder_q4f16.onnx_data']: [171258112, 'df58e61a00bafa9449ee5fd52895ce952f158bbdd1fe38df8a68f48f36842e62'],
+  // 2026v62：不下載聽聲音的部分（audio_encoder，171 MB），分類只用看圖和文字
   [GEM_BASE + 'onnx/decoder_model_merged_q4f16.onnx']: [673231, '73c0f1fe04f9a3a048fb3319c0671b6cf0346bf33a3a8624c853bcffe01c24a4'],
   [GEM_BASE + 'onnx/decoder_model_merged_q4f16.onnx_data']: [1519700992, '3b27245a7396cb7039a4e4118bd2a8aa35106bae381522edf7c4867b5f22bb10'],
   [GEM_BASE + 'onnx/embed_tokens_q4f16.onnx']: [5621, 'd7ca53f6a169471b5699b2f57ee4c7aa2c73732b0152f3909e64b71384444825'],
@@ -9397,7 +9398,11 @@ async function gemLoad(pc) {
   pc(88, '把 Gemma 載入顯示卡（約 20～60 秒）…');
   const opt = { revision: GEM_REV };
   if (!gemState.proc) gemState.proc = await T.AutoProcessor.from_pretrained(GEM_ID, opt);
-  gemState.model = await T.Gemma4ForConditionalGeneration.from_pretrained(GEM_ID, { ...opt, dtype: 'q4f16', device: 'webgpu' });
+  // 2026v62：只載入文字＋看圖兩部分（不載入聲音），省下載也省顯示卡記憶體
+  const lm = await T.Gemma4ForCausalLM.from_pretrained(GEM_ID, { ...opt, dtype: 'q4f16', device: 'webgpu' });
+  const vis = await T.PreTrainedModel.from_pretrained(GEM_ID, { ...opt, dtype: 'q4f16', device: 'webgpu', model_file_name: 'vision_encoder' });
+  lm.sessions.vision_encoder = vis.sessions.model;
+  gemState.model = lm;
   try { memMonLogEvent('gemma_ready', '🧠 Gemma 4 E2B 載入（WebGPU）'); } catch (e) {}
 }
 async function gemUnload() { try { if (gemState.model && gemState.model.dispose) await gemState.model.dispose(); } catch (e) {} gemState.model = null; }
@@ -9422,16 +9427,21 @@ async function gemImage(p) {
   return null;
 }
 // 分類：list 裡每張照片 → p.vlmCat（來源 gemma）
+let GEM_IMG_TOKENS = 140;   // 2026v62 每張照片給模型看的格數（預設 280）：140 快約一倍，準確度實測一樣
 async function gemClassify(list, pc) {
   const names = gemNames(), proc = gemState.proc;
+  if (proc.image_processor) proc.image_processor.max_soft_tokens = GEM_IMG_TOKENS;
   const prompt = proc.apply_chat_template([{ role: 'user', content: [{ type: 'image' }, { type: 'text', text: gemPromptText() }] }], { enable_thinking: false, add_generation_prompt: true });
   let n = 0; const t0 = performance.now();
-  for (const p of list) {
+  let next = list.length ? gemImage(list[0]).catch(() => null) : null;   // 2026v62 顯示卡在算這張時，先把下一張照片讀好
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i];
     if (gemState.cancel) break;
-    const im = await gemImage(p); n++;
+    const im = await next; n++;
+    next = i + 1 < list.length ? gemImage(list[i + 1]).catch(() => null) : null;
     if (!im) continue;
     const inputs = await proc(prompt, im, null, { add_special_tokens: false });
-    const out = await gemState.model.generate({ ...inputs, max_new_tokens: 12, do_sample: false });
+    const out = await gemState.model.generate({ ...inputs, max_new_tokens: 8, do_sample: false });
     const raw = proc.batch_decode(out.slice(null, [inputs.input_ids.dims.at(-1), null]), { skip_special_tokens: true })[0];
     p.vlmCat = gemParse(raw, names); p.vlmSrc = 'gemma'; p.vlmTaught = false;
     const per = (performance.now() - t0) / 1000 / n;
@@ -9568,13 +9578,13 @@ function renderVlmSheetInner(el) {
       ${g.error ? `<div class="vlm-msg">${escHtml(g.error)}</div>` : ''}
       ${gCached ? `<div class="clip-row" style="margin-top:4px;"><label class="clip-sub" style="cursor:pointer;"><input type="checkbox" ${gemAutoOn() ? 'checked' : ''} onchange="gemAutoSet(this.checked)"> 相簿「依內容（AI）」整理時自動用 Gemma 分</label><button class="tip-link" onclick="gemDelete()">刪除模型（釋放 ${gemGB(GEM_TOTAL)} GB）</button></div>` : ''}</div>`;
   el.innerHTML = `<div class="bclip-head"><h3>🏷 讓大模型分類（比本機小 AI 準）</h3><button class="tip-link" onclick="closeVlmSheet()">✕ 關閉</button></div>
-    <div class="clip-sub">兩種做法，結果一樣會用在審核區「🔎 AI 找照片」和相簿「依內容（AI）」分組。已分 <b>${done}</b> / ${N} 張${fixedN ? `（截圖、文件、轉傳、重複檔 ${fixedN} 張看檔案就分好了）` : ''}。</div>
+    <div class="clip-sub">兩種做法，結果一樣會用在審核區「🔎 AI 找照片」和相簿「依內容（AI）」分組。已分 <b>${done}</b> / ${N} 張${fixedN ? `（${fixedDirsOn().map(d => d.replace(/^\S+\s*/, '')).join('、')} ${fixedN} 張看檔案就分好了）` : ''}。</div>
     ${_vlm.msg ? `<div class="vlm-msg" style="margin:6px 0;">${_vlm.msg}</div>` : ''}
     ${gemBox}
     <details class="vlm-cloud"${_vlm.sheets.length || (chk && !chk.ok) ? ' open' : ''}><summary><b>📋 或：做分類總表，自己貼給 Claude／Gemini 分</b>（不用下載，但照片會交給那家公司）</summary>
     <div class="clip-sub">把照片排成有編號的總表 → 你自己貼給 Claude 或 Gemini → 把它的回答貼回來。本工具<b>不會自己送出任何東西</b>。</div>
     <div class="vlm-warn">${warn}</div>
-    <div class="vlm-step"><b>①</b> 做總表：<b>${N}</b> 張照片 → <b>${K}</b> 張總表（每張 ${VLM_COLS}×${VLM_ROWS} 格，左上角有編號）${fixedN ? `<span class="clip-sub">（截圖、文件、轉傳、重複檔 ${fixedN} 張看檔案就分好了，不放進總表）</span>` : ''}
+    <div class="vlm-step"><b>①</b> 做總表：<b>${N}</b> 張照片 → <b>${K}</b> 張總表（每張 ${VLM_COLS}×${VLM_ROWS} 格，左上角有編號）${fixedN ? `<span class="clip-sub">（${fixedDirsOn().map(d => d.replace(/^\S+\s*/, '')).join('、')} ${fixedN} 張看檔案就分好了，不放進總表）</span>` : ''}
       <div class="clip-row" style="margin-top:6px;"><button class="lib-pack-btn" onclick="vlmBuild()" ${_vlm.busy || !N ? 'disabled' : ''}>${_vlm.sheets.length ? '↻ 重做總表' : '🧩 做總表'}</button>${_vlm.busy ? clipBar(_vlm.pct, _vlm.busy) : ''}</div>${sheets}</div>
     <div class="vlm-step"><b>②</b> 複製提示詞，打開 <b>Claude</b> 或 <b>Gemini</b>：貼上提示詞，再貼上（或上傳）總表。總表很多時分幾次，一次約 5～10 張。
       <div class="clip-row" style="margin-top:6px;"><button class="lib-pack-btn" onclick="vlmCopyPrompt()">📋 複製提示詞</button><button class="tip-link" onclick="document.getElementById('vlmPromptBox').hidden=!document.getElementById('vlmPromptBox').hidden">看提示詞</button></div>
@@ -15112,13 +15122,18 @@ const CLIP_CATS = [
 ];
 // 固定資料夾（不用 AI，先用規則判斷）：截圖、文件收據、轉傳、重複檔；截圖和文件另外請 AI 幫忙抓漏網的
 const FIXED_DIRS = ['📱 截圖', '📄 文件收據', '↪ 轉傳', '🔁 重複檔'];
+// 2026v62：LINE／下載來的照片（沒有相機資訊）預設也依內容分；想另外放一個「轉傳」資料夾再打開
+const FWD_K = IS_LIFE ? 'fwdDirOn_life' : 'fwdDirOn';
+function fwdDirOn() { try { return localStorage.getItem(FWD_K) === '1'; } catch (e) { return false; } }
+function fwdDirSet(v) { try { if (v) localStorage.setItem(FWD_K, '1'); else localStorage.removeItem(FWD_K); } catch (e) {} _vlm.list = []; renderClipCatEditor(); try { updateAnalyzeChoice(); } catch (e) {} }
+function fixedDirsOn() { return FIXED_DIRS.filter(d => d !== '↪ 轉傳' || fwdDirOn()); }
 const FIXED_AI = [['📱 截圖', '手機截圖、電腦螢幕畫面、網頁截圖、聊天訊息畫面'], ['📄 文件收據', '收據、發票、紙本文件、海報公告、紙上的文字']];
 function catPrompts(n, d) { return [...new Set([n, ...String(d || '').split(/[、，,；;／/]+/).map(s => s.trim()).filter(Boolean)])].slice(0, 8); }
 function photoFixedDir(p) {
   if (!p) return '';
   if (p.exactDupOf) return '🔁 重複檔';
   const k = p.importKind || p.kind || '';
-  return k === 'screenshot' ? '📱 截圖' : k === 'document' ? '📄 文件收據' : k === 'line' ? '↪ 轉傳' : '';
+  return k === 'screenshot' ? '📱 截圖' : k === 'document' ? '📄 文件收據' : (k === 'line' && fwdDirOn()) ? '↪ 轉傳' : '';
 }
 // 這張照片最後算哪一類：規則 → Claude／Gemini 分的 → 本機 AI
 function photoCat(p) { return photoFixedDir(p) || p.vlmCat || aiPhotoCat(p.clipEmb)[0]; }
@@ -15163,7 +15178,7 @@ function renderClipCatEditor() {
   const core = CLIP_CATS.filter(c => c[4]), more = CLIP_CATS.filter(c => !c[4]);
   el.innerHTML = `<div class="bclip-head"><h3>🏷 AI 分類項目（${on} 類＋其他）</h3><button class="tip-link" onclick="clipCatEditorDone()">✓ 完成</button></div>
     <div class="clip-sub" style="margin-bottom:8px;">每張照片會分到最像的一類，都不像的放「其他」。<b>類別少、彼此差很多，分得最準</b>。右邊是「給 AI 看的說明」：寫<b>照片裡看得到的東西</b>，用頓號隔開（例：學生在操場上拔河、繩子），AI 照這個比對。</div>
-    <div class="cce-fixed">固定資料夾（不用 AI，看檔案判斷，一定會分出來）：${FIXED_DIRS.map(escHtml).join('　')}</div>
+    <div class="cce-fixed">固定資料夾（不用 AI，看檔案判斷，一定會分出來）：${fixedDirsOn().map(escHtml).join('　')}<br><label style="cursor:pointer;"><input type="checkbox" ${fwdDirOn() ? 'checked' : ''} onchange="fwdDirSet(this.checked)"> LINE 傳來、網路下載的照片（沒有相機資訊）另外放「↪ 轉傳」，不依內容分</label></div>
     ${core.map(c => row(c[0], clipCatIsOn(c, st), false)).join('')}
     <details class="cce-more"${more.some(c => clipCatIsOn(c, st)) ? ' open' : ''}><summary>更多項目（${more.filter(c => clipCatIsOn(c, st)).length} / ${more.length} 開；常辦的活動再打開）</summary>${more.map(c => row(c[0], clipCatIsOn(c, st), false)).join('')}</details>
     <div style="font-weight:700;font-size:13px;margin:12px 0 4px;">自己加的項目</div>
@@ -18990,7 +19005,7 @@ function updateAnalyzeChoice() {
   document.querySelectorAll('.ac-chip[data-split]').forEach(c => c.classList.toggle('on', c.dataset.split === albumSplitPref()));
   { const el = document.getElementById('acAiCats');   // 2026v57
     if (el) { const ai = albumSplitPref() === 'ai'; el.style.display = ai ? '' : 'none';
-      if (ai) { const cs = clipAllCats().map(c => c[0]); el.innerHTML = `🏷 分成 ${cs.length} 類＋其他：${escHtml(cs.slice(0, 6).join('、'))}${cs.length > 6 ? '…' : ''} <u style="cursor:pointer;" onclick="openClipCatEditor()">調整項目</u>＋固定資料夾：截圖、文件收據、轉傳、重複檔<br><span style="opacity:.8;">本機 AI 第一次會下載看圖模型（約 210 MB，只一次；照片不上傳）</span><br><u style="cursor:pointer;" onclick="openVlmSheet()">🏷 想更準：用大模型分（本機 Gemma 或 Claude／Gemini）</u>${gemAutoOn() ? '　🧠 整理時自動用 Gemma' : ''}${photos.some(p => p.vlmCat) ? `（已分 ${photos.filter(p => p.vlmCat).length} 張）` : ''}`; } } }
+      if (ai) { const cs = clipAllCats().map(c => c[0]); el.innerHTML = `🏷 分成 ${cs.length} 類＋其他：${escHtml(cs.slice(0, 6).join('、'))}${cs.length > 6 ? '…' : ''} <u style="cursor:pointer;" onclick="openClipCatEditor()">調整項目</u>＋固定資料夾：${fixedDirsOn().map(d => d.replace(/^\S+\s*/, '')).join('、')}<br><span style="opacity:.8;">本機 AI 第一次會下載看圖模型（約 210 MB，只一次；照片不上傳）</span><br><u style="cursor:pointer;" onclick="openVlmSheet()">🏷 想更準：用大模型分（本機 Gemma 或 Claude／Gemini）</u>${gemAutoOn() ? '　🧠 整理時自動用 Gemma' : ''}${photos.some(p => p.vlmCat) ? `（已分 ${photos.filter(p => p.vlmCat).length} 張）` : ''}`; } } }
   if (one && alb) { one.classList.toggle('recommended', !!photos.length && span <= 1); alb.classList.toggle('recommended', span >= 2); }
   // 2026v2: 切換鈕標「建議」；老師沒手動切過就切到建議的那一個
   const rec = span >= 2 ? 'album' : (photos.length ? 'one' : '');
