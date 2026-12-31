@@ -11,6 +11,7 @@
 | transformers.js 3.8.1（@huggingface/transformers，含 onnxruntime-web） | 相簿庫「AI 找照片」跑看圖模型 | Apache-2.0（onnxruntime-web：MIT） | 按「下載看圖模型」才從 jsDelivr 下載，比對 SHA-256，未修改 |
 | transformers.js 4.3.1（@huggingface/transformers）＋ onnxruntime-web 1.31.0-dev.20260914 | 「🧠 用 Gemma 分」跑本機大模型 | Apache-2.0（onnxruntime-web：MIT） | 按「用 Gemma 分」才從 jsDelivr 下載，比對 SHA-256，未修改 |
 | Gemma 4 E2B（google/gemma-4-E2B-it，ONNX 版 onnx-community/gemma-4-E2B-it-ONNX，固定版本 6f21c99） | 「🧠 用 Gemma 分」看圖分類 | Apache-2.0 | 按「用 Gemma 分」才從 Hugging Face 下載（約 3.4 GB），比對 SHA-256，未修改 |
+| MediaPipe tasks-vision 1.3.0（@mediapipe/tasks-vision）＋ Face Landmarker 模型（float16/1） | 「🔬 AI 看眼睛和笑容」：重複照片裡挑沒閉眼、有笑容的 | Apache-2.0（程式與模型） | 分析時才從 jsDelivr／storage.googleapis.com 下載（約 19 MB），比對 SHA-256，未修改 |
 | Chinese-CLIP ViT-B/16（OFA-Sys；Xenova 轉成 ONNX 版，固定版本 f269048） | 看圖模型（打字找照片、分類） | MIT（OFA-Sys/Chinese-CLIP） | 按「下載看圖模型」才從 Hugging Face 下載，比對 SHA-256，未修改 |
 | taiwan-atlas 鄉鎮市區界線 | 離線判斷地名 | MIT（資料來源：內政部開放資料） | 內嵌 |
 | Noto Sans TC、JetBrains Mono | 字型 | SIL Open Font License 1.1 | 由 Google Fonts 載入 |
