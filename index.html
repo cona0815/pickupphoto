@@ -262,7 +262,7 @@
 <!-- 2026v25 資安：CSP — 這個網頁只准連到下面這些網站（其他網址一律被瀏覽器擋下）；不准 <object>、<base>、表單送出。
      'unsafe-inline'：單一 HTML 檔，程式寫在頁面裡；'unsafe-eval'：HEIC 轉檔函式庫 heic2any（libheif）在背景執行緒用到，拿掉 HEIC 就轉不了；
      blob:：AI 人臉引擎的 .mjs 先比對指紋再從記憶體載入。2026v27 起連線收緊到「路徑」（只准 Gemini 產生內容、雲端硬碟檔案 API…） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/ https://cdn.jsdelivr.net/npm/heic2any@0.0.4/ https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/ https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/ https://cdn.jsdelivr.net/gh/cona0815/pickupphoto@ea45f37a10a080d4fd8854200ebb08a33d84d9e4/audio/bgm/ https://media.githubusercontent.com/media/opencv/opencv_zoo/ https://generativelanguage.googleapis.com/v1beta/models/ https://www.googleapis.com/drive/v3/files https://www.googleapis.com/upload/drive/v3/files https://www.googleapis.com/upload/drive/v3/files/ https://oauth2.googleapis.com/revoke https://accounts.google.com/gsi/ https://nominatim.openstreetmap.org/reverse https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/ https://huggingface.co/Xenova/chinese-clip-vit-base-patch16/ https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX/ https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:; frame-src 'self' blob: https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/ https://cdn.jsdelivr.net/npm/heic2any@0.0.4/ https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/ https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/ https://cdn.jsdelivr.net/gh/cona0815/pickupphoto@ea45f37a10a080d4fd8854200ebb08a33d84d9e4/audio/bgm/ https://media.githubusercontent.com/media/opencv/opencv_zoo/ https://generativelanguage.googleapis.com/v1beta/models/ https://www.googleapis.com/drive/v3/files https://www.googleapis.com/upload/drive/v3/files https://www.googleapis.com/upload/drive/v3/files/ https://oauth2.googleapis.com/revoke https://accounts.google.com/gsi/ https://nominatim.openstreetmap.org/reverse https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/ https://storage.googleapis.com/mediapipe-models/face_landmarker/ https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/ https://huggingface.co/Xenova/chinese-clip-vit-base-patch16/ https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/ https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX/ https://*.hf.co https://*.huggingface.co; worker-src 'self' blob:; frame-src 'self' blob: https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- 2026v4: PWA（放在網站上時可以安裝成 App） -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -3589,6 +3589,12 @@ body:not(.gemini-naming) #btnOcr, body:not(.gemini-naming) .ocr-pin, body:not(.g
                 </div>
                 <div class="control-row" style="flex-direction:column;align-items:stretch;gap:2px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="control-label" title="重複的照片裡，挑沒人閉眼、有笑容、放大看最清楚的那張。第一次會下載約 30 MB 的 AI（只下載、照片不上傳）。運動會不使用。"><span class="emoji">🔬</span> AI 看眼睛和笑容</span>
+                    <div class="toggle on" id="aiEyesToggle" onclick="this.classList.toggle('on');aiEyesSet(this.classList.contains('on'))"></div>
+                  </div>
+                </div>
+                <div class="control-row" style="flex-direction:column;align-items:stretch;gap:2px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
                     <span class="control-label"><span class="emoji">📌</span> 單張一律保留</span>
                     <div class="toggle on" data-key="keepSingles" onclick="toggleControl(this)" title="沒有連拍、沒有相似照的單張是重要紀錄：只有全黑／全白／嚴重模糊才建議刪除"></div>
                   </div>
@@ -4902,6 +4908,7 @@ async function loadImageFromFile(file, maxDim, preDecoded) {
   const pre = preDecoded ? await preDecoded : await preloadImage(file);
   if (!pre) return null;
   const r = drawScaled(pre, maxDim, true);
+  try { r.focus = drawFocus(pre.img, maxDim); } catch (e) { r.focus = null; }   // 2026v63 接近原圖大小的一份，用來放大看清不清楚
   releaseImage(pre);
   return r;
 }
@@ -5554,6 +5561,7 @@ const CACHE_FIELDS = [
   'sharpnessPeak','sig64','faceDetector','analysisDetector', // v116
   'timeSource', // v117
   'mainFaces', // v129
+  'qv','focusBest','focusFace','aiEyes','aiClosed','aiSmile', // 2026v63
   'gps', // v130
   'textScore', // v121（舊快取沒有這欄：命名時才補算，不必整批重分析）
 ];
@@ -5598,7 +5606,7 @@ function photoKey(file) {
 }
 // v116: an entry is reusable only if it has the v116 fields and was made with the detector we'd use now
 function cacheEntryValid(e) {
-  return !!(e && e.sharpnessPeak !== undefined && Array.isArray(e.sig64) && e.sig64.length === 64 && e.analysisDetector === currentFaceDetector());
+  return !!(e && e.sharpnessPeak !== undefined && Array.isArray(e.sig64) && e.sig64.length === 64 && e.analysisDetector === currentFaceDetector() && e.qv === qvNow());
 }
 
 async function idbGet(key) {
@@ -6092,6 +6100,15 @@ async function startAnalysis(opts = {}) {
         else showToast('⚠️ AI 人臉偵測載入失敗，這次無法判斷身體有沒有被切掉（其他照常）');
       } catch (e) { console.warn('sports auto face', e); }
     }
+    // 2026v63：其他情境載入「看眼睛和笑容」的 AI（只下載模型，不上傳照片；失敗就照舊）
+    if (currentScenario !== 'sports' && aiEyesOn() && !lmState.loaded) {
+      try {
+        updateProgress(1, '🔬 載入「看眼睛和笑容」的 AI，用來在重複的照片裡挑最好的（第一次約 30 MB，只下載、不上傳照片）…');
+        const okY = await ensureYuNetReady((pct, t) => updateProgress(2, '🔬 ' + (t || '載入 AI…')));
+        const okL = okY && await ensureLandmarker((pct, t) => updateProgress(3, '🔬 ' + (t || '載入 AI…')));
+        if (!okL) showToast('⚠️ 「看眼睛和笑容」的 AI 載入失敗（沒有網路？），這次照舊的方法挑');
+      } catch (e) { console.warn('ai eyes', e); }
+    }
     ({ errorCount } = await runAnalysisPipeline({
       onProgress: (pct, msg) => updateProgress(pct, msg),
       timeGroupMode: opts.timeGroupMode || null,
@@ -6356,7 +6373,197 @@ function setAnalysisDefaults(p) {
   p.analysisFailed = true;
 }
 
-async function analyzePhoto(p, preDecoded) {  // ── EXIF: Read FIRST (before image analysis) so time is always correct ──
+
+// ══════════════════════════════════════════════════════════════
+// 2026v63 🔬 放大看清不清楚（模糊判斷升級）＋ 👁 AI 看眼睛和笑容（重複照片裡挑最好的）
+// 以前只在縮小到 1200 px 的圖上量銳利度：手震、沒對到焦的照片縮小後看起來還是清楚。
+// 現在另外用接近原圖的大小（長邊最多 3000 px）切幾塊來量「再模糊一次會掉多少細節」（Crete 2007 re-blur）：
+//   清楚的照片再糊一次會掉很多細節（值小），本來就糊的幾乎不變（值大）。0＝很清楚，1＝很糊。
+// ══════════════════════════════════════════════════════════════
+const QV = 'q63';
+const FOCUS_MAX = 3000, FOCUS_TILE = 320;
+const FOCUS_HARD = 0.70;      // 整張最清楚的地方都 ≥ 這個值 → 模糊（拍壞）
+const FOCUS_SOFT = 0.56;      // 主角的臉 ≥ 這個值 → 臉是糊的（只用在重複照片裡排順序）
+let _focusCanvas = null, _focusCtx = null, _lastAnalysis = null;
+function drawFocus(img, maxDim) {
+  const nw = img.naturalWidth, nh = img.naturalHeight, long = Math.max(nw, nh);
+  if (long <= maxDim * 1.15) return null;                       // 原圖跟分析用的差不多大 → 直接用分析的圖
+  const s = Math.min(1, FOCUS_MAX / long), w = Math.round(nw * s), h = Math.round(nh * s);
+  if (!_focusCanvas) { _focusCanvas = document.createElement('canvas'); _focusCtx = _focusCanvas.getContext('2d', { willReadFrequently: true }); }
+  if (_focusCanvas.width !== w || _focusCanvas.height !== h) { _focusCanvas.width = w; _focusCanvas.height = h; }
+  _focusCtx.drawImage(img, 0, 0, w, h);
+  return { canvas: _focusCanvas, ctx: _focusCtx, w, h };
+}
+// 一塊灰階圖的模糊程度 → [blur 0..1, 邊緣數]。量「邊緣有多寬」（Marziliano 2002）：清楚的邊 2～3 px，糊的 8 px 以上；跟畫面內容無關。
+// 分四個方向各自量、取最糊的方向（手震只糊一個方向）；每個方向取比較清楚的那 1/4 邊緣（淺景深的背景不算）
+const FOCUS_WMAX = 12;
+function blurMetric(g0, w, h) {
+  const g = new Float32Array(w * h), t = new Float32Array(w * h);   // 先做 1-2-1 平滑壓雜訊
+  for (let y = 0; y < h; y++) { const o = y * w; t[o] = g0[o]; t[o + w - 1] = g0[o + w - 1]; for (let x = 1; x < w - 1; x++) t[o + x] = (g0[o + x - 1] + 2 * g0[o + x] + g0[o + x + 1]) / 4; }
+  for (let x = 0; x < w; x++) { g[x] = t[x]; g[(h - 1) * w + x] = t[(h - 1) * w + x]; }
+  for (let y = 1; y < h - 1; y++) { const o = y * w; for (let x = 0; x < w; x++) g[o + x] = (t[o + x - w] + 2 * t[o + x] + t[o + x + w]) / 4; }
+  const R = 14, bc = [[], [], [], []];
+  for (let y = R + 1; y < h - R - 1; y += 2) for (let x = R + 1; x < w - R - 1; x += 2) {
+    const i = y * w + x, gx = g[i + 1] - g[i - 1], gy = g[i + w] - g[i - w], m = gx * gx + gy * gy;
+    if (m < 16) continue;
+    bc[((Math.round(Math.atan2(gy, gx) / (Math.PI / 4)) % 4) + 4) % 4].push([m, i, gx, gy]);
+  }
+  let worst = 0, used = 0, n = 0;
+  for (const c of bc) {
+    c.sort((a, b) => b[0] - a[0]);
+    const ws = [];
+    for (const [m2, i, gx, gy] of c.slice(0, 250)) {
+      const m = Math.sqrt(m2), dx = gx / m, dy = gy / m, x0 = i % w, y0 = (i - x0) / w, at = s => g[Math.round(y0 + dy * s) * w + Math.round(x0 + dx * s)];
+      let up = 0, dn = 0, v = g[i], hi = v, lo = v;
+      for (let s = 1; s <= R; s++) { const nv = at(s); if (nv - v >= 0.6) { v = nv; up = s; continue; } if (s < R && at(s + 1) - v >= 1.5) continue; break; }
+      hi = v; v = g[i];
+      for (let s = 1; s <= R; s++) { const nv = at(-s); if (v - nv >= 0.6) { v = nv; dn = s; continue; } if (s < R && v - at(-s - 1) >= 1.5) continue; break; }
+      lo = v;
+      if (hi - lo >= 25) ws.push(up + dn + 1);   // 明暗差夠大的才是真的邊（雜訊不算）
+    }
+    if (ws.length < 12) continue;
+    ws.sort((x, y) => x - y); worst = Math.max(worst, ws[Math.floor(ws.length * 0.25)]); used++; n += ws.length;
+  }
+  if (!used) return [1, 0];
+  return [Math.min(1, worst / FOCUS_WMAX), n];
+}
+function focusTile(F, cx, cy, size) {
+  const s = Math.max(48, Math.min(size, F.w, F.h)) | 0;
+  const x = Math.max(0, Math.min(F.w - s, Math.round(cx - s / 2))), y = Math.max(0, Math.min(F.h - s, Math.round(cy - s / 2)));
+  let d; try { d = F.ctx.getImageData(x, y, s, s).data; } catch (e) { return null; }
+  const g = new Float32Array(s * s);
+  for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+  return blurMetric(g, s, s);
+}
+// → { best: 整張最清楚那塊的模糊值, face: 主角臉的模糊值（沒有臉 null）}
+function measureFocus(F, cw, ch, regions) {
+  const out = { best: null, face: null };
+  if (!F) return out;
+  const tiles = [];
+  for (let gy = 0; gy < 3; gy++) for (let gx = 0; gx < 4; gx++) { const t = focusTile(F, F.w * (gx + 0.5) / 4, F.h * (gy + 0.5) / 3, FOCUS_TILE); if (t) tiles.push(t); }
+  const k = F.w / cw;
+  const faces = (regions || []).filter(r => r.maxX - r.minX >= 14).sort((a, b) => b.area - a.area).slice(0, 3);
+  const fb = [];
+  for (const r of faces) {
+    const fw = (r.maxX - r.minX) * k, fh = (r.maxY - r.minY) * k;
+    let cx = (r.minX + r.maxX) / 2 * k, cy = (r.minY + r.maxY) / 2 * k;
+    if (r.kps && r.kps.length >= 2) { cx = (r.kps[0][0] + r.kps[1][0]) / 2 * k; cy = (r.kps[0][1] + r.kps[1][1]) / 2 * k + fh * 0.12; }
+    const t = focusTile(F, cx, cy, Math.min(FOCUS_TILE, Math.max(64, Math.max(fw, fh) * 0.9)));
+    if (t && t[1] >= 40) { fb.push(t[0]); tiles.push(t); }
+  }
+  // 沒什麼邊緣的地方（天空、白牆）不準，不算；只看邊緣最多的幾塊裡最清楚的
+  const valid = tiles.filter(t => t[1] >= 40).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  if (valid.length) out.best = Math.round(Math.min(...valid.map(t => t[0])) * 1000) / 1000;
+  if (fb.length) out.face = Math.round(Math.min(...fb) * 1000) / 1000;
+  return out;
+}
+
+// ── 👁 MediaPipe Face Landmarker（Google，Apache-2.0）：52 個表情數值，看「眼睛閉了沒」「有沒有笑」 ──
+// 只在這台電腦跑；第一次下載約 19 MB（固定版本、比對 SHA-256）。運動會不用（動作瞬間常瞇眼，照老師調好的設定）。
+const LM_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/';
+const LM_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const LM_FILES = {
+  [LM_BASE + 'vision_bundle.mjs']: [155808, '3fafd86d571630b39ca04db9b4c86e78b08cee5aade8896f67e6adc806c058f6'],
+  [LM_BASE + 'wasm/vision_wasm_internal.js']: [336957, '63ccda62678e13d5070d638e067406717c299a6e72936979d7c6efc4ae9c272d'],
+  [LM_BASE + 'wasm/vision_wasm_internal.wasm']: [14936533, 'c17c385bfc0000852dacf350f92c19a0e4bc353c2e17d96a866259bc9f68fe8e'],
+  [LM_MODEL]: [3758596, '64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff'],
+};
+const LM_CACHE = 'pickup-lm-v1', LM_MIN_FACE = 30, LM_MAX_FACES = 10, LM_CLOSED = 0.6;
+const lmState = { lm: null, loaded: false, loading: null, error: '', crop: null, ms: 0, runs: 0 };
+async function lmFetch(url, spec) {
+  let cache = null; try { cache = await caches.open(LM_CACHE); const hit = await cache.match(url); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === spec[0]) return b; } } catch (e) {}
+  const res = await fetch(url, { mode: 'cors', credentials: 'omit' }); if (!res.ok) throw new Error('下載失敗 HTTP ' + res.status);
+  const buf = await res.arrayBuffer();
+  if (buf.byteLength !== spec[0] || await sha256Hex(buf) !== spec[1]) {
+    try { memMonLogEvent('lm_hash_fail', `⚠️ ${url.split('/').pop()} 驗證失敗`); } catch (e) {}
+    throw new Error(`檔案驗證失敗（${url.split('/').pop()}，SHA-256 不符），已丟棄`);
+  }
+  try { if (cache) await cache.put(url, new Response(buf, { headers: { 'content-type': 'application/octet-stream' } })); } catch (e) {}
+  return buf;
+}
+async function ensureLandmarker(pc) {
+  if (lmState.loaded) return true;
+  if (lmState.loading) return lmState.loading;
+  pc = pc || (() => {});
+  lmState.loading = (async () => {
+    try {
+      pc(10, '下載「看眼睛和笑容」的 AI（第一次約 19 MB，只下載、不上傳照片）…');
+      const bufs = {}; let i = 0;
+      for (const [u, s] of Object.entries(LM_FILES)) { bufs[u] = await lmFetch(u, s); pc(10 + (++i) * 18, '下載「看眼睛和笑容」的 AI…'); }
+      const blob = (u, type) => URL.createObjectURL(new Blob([bufs[u]], { type }));
+      const V = await import(blob(LM_BASE + 'vision_bundle.mjs', 'text/javascript'));
+      const fileset = { wasmLoaderPath: blob(LM_BASE + 'wasm/vision_wasm_internal.js', 'text/javascript'), wasmBinaryPath: blob(LM_BASE + 'wasm/vision_wasm_internal.wasm', 'application/wasm') };
+      lmState.lm = await V.FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetBuffer: new Uint8Array(bufs[LM_MODEL]), delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 1, outputFaceBlendshapes: true, minFaceDetectionConfidence: 0.3, minFacePresenceConfidence: 0.3 });
+      lmState.loaded = true; lmState.error = '';
+      try { memMonLogEvent('lm_ready', '👁 Face Landmarker 載入完成'); } catch (e) {}
+      return true;
+    } catch (e) { console.warn('landmarker', e); lmState.error = (e && e.message) || String(e); return false; }
+    finally { lmState.loading = null; }
+  })();
+  return lmState.loading;
+}
+function aiEyesOn() { try { return localStorage.getItem('aiEyesOff') !== '1'; } catch (e) { return true; } }
+function aiEyesSet(v) { try { if (v) localStorage.removeItem('aiEyesOff'); else localStorage.setItem('aiEyesOff', '1'); } catch (e) {} }
+setTimeout(() => { const t = document.getElementById('aiEyesToggle'); if (t) t.classList.toggle('on', aiEyesOn()); }, 0);
+function lmUsable() { return lmState.loaded && aiEyesOn() && currentScenario !== 'sports'; }
+function qvNow() { return QV + (lmUsable() ? '+lm' : ''); }
+// 每張臉切一塊（臉約佔一半）放大到 256 給 AI 看 → { checked, closed, smile(0..1 平均) }
+function lmAnalyzeFaces(canvas, regions) {
+  const out = { checked: 0, closed: 0, smile: 0 };
+  if (!lmState.lm) return out;
+  const t0 = performance.now();
+  if (!lmState.crop) { lmState.crop = document.createElement('canvas'); lmState.crop.width = lmState.crop.height = 256; }
+  const cc = lmState.crop, cx2 = cc.getContext('2d');
+  const faces = (regions || []).filter(r => Math.min(r.maxX - r.minX, r.maxY - r.minY) >= LM_MIN_FACE).sort((a, b) => b.area - a.area).slice(0, LM_MAX_FACES);
+  let smileSum = 0;
+  for (const r of faces) {
+    const side = Math.max(r.maxX - r.minX, r.maxY - r.minY) * 1.9, cx = (r.minX + r.maxX) / 2, cy = (r.minY + r.maxY) / 2;
+    cx2.fillStyle = '#808080'; cx2.fillRect(0, 0, 256, 256);
+    const sx = cx - side / 2, sy = cy - side / 2, x0 = Math.max(0, sx), y0 = Math.max(0, sy), x1 = Math.min(canvas.width, sx + side), y1 = Math.min(canvas.height, sy + side);
+    if (x1 - x0 < 8 || y1 - y0 < 8) continue;
+    const k = 256 / side;
+    cx2.drawImage(canvas, x0, y0, x1 - x0, y1 - y0, (x0 - sx) * k, (y0 - sy) * k, (x1 - x0) * k, (y1 - y0) * k);
+    let res; try { res = lmState.lm.detect(cc); } catch (e) { continue; }
+    const bs = res && res.faceBlendshapes && res.faceBlendshapes[0]; if (!bs) continue;
+    const m = {}; for (const c of bs.categories) m[c.categoryName] = c.score;
+    out.checked++;
+    if (Math.min(m.eyeBlinkLeft || 0, m.eyeBlinkRight || 0) >= LM_CLOSED) out.closed++;
+    smileSum += ((m.mouthSmileLeft || 0) + (m.mouthSmileRight || 0)) / 2;
+  }
+  if (out.checked) out.smile = Math.round(smileSum / out.checked * 100) / 100;
+  lmState.ms += performance.now() - t0; lmState.runs++;
+  return out;
+}
+// 分析完一張照片之後補上：放大看清晰度、AI 看眼睛
+async function analyzeQuality(p) {
+  const A = _lastAnalysis; _lastAnalysis = null;
+  p.qv = qvNow(); p.focusBest = null; p.focusFace = null; p.aiEyes = 0; p.aiClosed = 0; p.aiSmile = 0;
+  if (!A) return;
+  try {
+    let regions = A.detector === 'skin' ? [] : A.regions;
+    // 沒開 AI 人臉時，另外用 YuNet 找臉（只給這裡用，原本的評分不變）
+    if (A.detector !== 'yunet' && yunetState.loaded && lmUsable()) { try { regions = (await detectFacesYuNet(A.canvas)).regions; } catch (e) {} }
+    const F = A.focus || { canvas: A.canvas, ctx: A.ctx, w: A.cw, h: A.ch };
+    const fm = measureFocus(F, A.cw, A.ch, regions); p.focusBest = fm.best; p.focusFace = fm.face;
+    if (lmUsable() && regions.length) {
+      const lr = lmAnalyzeFaces(A.canvas, regions);
+      if (lr.checked) { p.aiEyes = lr.checked; p.aiClosed = lr.closed; p.aiSmile = lr.smile;
+        p.closedEyeCount = lr.closed; p.eyeOpenScore = Math.round((lr.checked - lr.closed) / lr.checked * 100); }
+    }
+  } catch (e) { console.warn('analyzeQuality', e); }
+}
+// 重複照片裡排順序的加減分（運動會不用）：主角放大看清楚的加分、有人閉眼扣分、笑的加一點
+function dupBonus(p) {
+  if (currentScenario === 'sports') return 0;
+  let b = 0;
+  const f = p.focusFace ?? p.focusBest;
+  if (typeof f === 'number') b += (0.5 - f) * 60;
+  if (p.aiEyes) b += -30 * (p.aiClosed / p.aiEyes) + 8 * (p.aiSmile || 0);
+  return b;
+}
+
+async function analyzePhoto(p, preDecoded) { _lastAnalysis = null; await analyzePhotoCore(p, preDecoded); await analyzeQuality(p); }
+async function analyzePhotoCore(p, preDecoded) {  // ── EXIF: Read FIRST (before image analysis) so time is always correct ──
   // Time accuracy is critical for burst detection (1-second grouping)
   try {
     const exif = await readExifData(p.file);
@@ -6410,6 +6617,7 @@ async function analyzePhoto(p, preDecoded) {  // ── EXIF: Read FIRST (before
   // Uses face-api.js when enabled, else falls back to skin-tone detection
   const f = await detectFacesSmart(data, cw, ch, canvas);
   p.faceDetector = f.detector || 'skin';
+  _lastAnalysis = { canvas, ctx, cw, ch, regions: f.regions || [], detector: f.detector || 'skin', focus: result.focus };   // 2026v63
   p.analysisDetector = currentFaceDetector();
   p.hasFace = f.found;
   p.faceCount = f.count;
@@ -8446,7 +8654,7 @@ function detectBurstsAndDedup() {
         sa = a.faceProminence * 0.33 + a.faceClarity * 0.28 + a.sharpness * 0.18 + a.expressionScore * 0.08 + a.exposure * 0.04 + aComp * 0.05 + aColor * 0.04;
         sb = b.faceProminence * 0.33 + b.faceClarity * 0.28 + b.sharpness * 0.18 + b.expressionScore * 0.08 + b.exposure * 0.04 + bComp * 0.05 + bColor * 0.04;
       }
-      return sb - sa;
+      return (sb + dupBonus(b)) - (sa + dupBonus(a));   // 2026v63 放大看清楚的、沒人閉眼的排前面
     });
 
     // Determine keepCount:
@@ -8949,6 +9157,8 @@ function singleHardDefect(p, sharpT) {
   const hardBlur = Math.min(Math.max(4, (sharpT || 25) * 0.35), (window._batchSharpMedian || 99) * 0.4);
   // v116: 主體清楚、背景淺景深 → 全圖平均低但峰值高，不算硬傷
   if ((p.sharpness ?? 99) < hardBlur && (p.sharpnessPeak ?? 0) < 30) return `嚴重模糊（銳利度 ${(p.sharpness || 0).toFixed(1)}／峰值 ${Math.round(p.sharpnessPeak ?? 0)}，遠低於這批照片的一般水準）`;
+  // 2026v63 放大到接近原圖看：整張最清楚的地方都是糊的（手震、沒對到焦）。運動會照原本設定，不用這條
+  if (currentScenario !== 'sports' && typeof p.focusBest === 'number' && p.focusBest >= FOCUS_HARD) return `模糊（放大看整張都是糊的，模糊度 ${Math.round(p.focusBest * 100)}／100）`;
   return '';
 }
 function photoTier(p) { return p.selected ? (p.tier === 'record' ? 'record' : 'pick') : 'drop'; }
@@ -10345,6 +10555,9 @@ function updateLightboxContent() {
   } else {
     scoreDetails = `<span>🔎 主體佔比 ${p.faceProminence}（35%）</span><span>🧑 五官清晰 ${p.faceClarity}（30%）</span><span>🔍 銳利度 ${p.sharpness.toFixed(1)}（20%）</span><span title="畫面最清楚的 10% 區域（v116）">🎯 峰值銳利 ${Math.round(p.sharpnessPeak ?? 0)}</span><span>😊 表情 ${p.expressionScore}（10%）</span><span>💡 曝光 ${p.exposure}（5%）</span>`;
   }
+  // 2026v63 放大看清晰度、AI 看眼睛
+  if (typeof p.focusBest === 'number') scoreDetails += `<span title="放大到接近原圖量的模糊度：0 很清楚、100 很糊；${Math.round(FOCUS_HARD * 100)} 以上算拍糊">🔬 放大看模糊度 ${Math.round(p.focusBest * 100)}${typeof p.focusFace === 'number' ? `（臉 ${Math.round(p.focusFace * 100)}）` : ''}</span>`;
+  if (p.aiEyes) scoreDetails += `<span title="AI 看了 ${p.aiEyes} 張臉">👁 AI：${p.aiClosed ? p.aiClosed + ' 人閉眼' : '都睜眼'}・笑容 ${Math.round((p.aiSmile || 0) * 100)}</span>`;
   // Universal penalty display for ALL scenarios
   {
     const penalties = [];
