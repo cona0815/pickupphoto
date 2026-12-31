@@ -6382,7 +6382,7 @@ function setAnalysisDefaults(p) {
 // ══════════════════════════════════════════════════════════════
 const QV = 'q63';
 const FOCUS_MAX = 3000, FOCUS_TILE = 320;
-const FOCUS_HARD = 0.70;      // 整張最清楚的地方都 ≥ 這個值 → 模糊（拍壞）
+const FOCUS_HARD = 0.80;      // 整張最清楚的地方都 ≥ 這個值 → 模糊（拍壞）
 const FOCUS_SOFT = 0.56;      // 主角的臉 ≥ 這個值 → 臉是糊的（只用在重複照片裡排順序）
 let _focusCanvas = null, _focusCtx = null, _lastAnalysis = null;
 function drawFocus(img, maxDim) {
@@ -6427,8 +6427,19 @@ function blurMetric(g0, w, h) {
   if (!used) return [1, 0];
   return [Math.min(1, worst / FOCUS_WMAX), n];
 }
-function focusTile(F, cx, cy, size) {
-  const s = Math.max(48, Math.min(size, F.w, F.h)) | 0;
+let _ftCanvas = null;
+function focusTile(F, cx, cy, size, scaleDown) {
+  if (scaleDown && size > FOCUS_TILE) {
+    const S = Math.min(size, F.w, F.h) | 0, x = Math.max(0, Math.min(F.w - S, Math.round(cx - S / 2))), y = Math.max(0, Math.min(F.h - S, Math.round(cy - S / 2)));
+    if (!_ftCanvas) { _ftCanvas = document.createElement('canvas'); _ftCanvas.width = _ftCanvas.height = FOCUS_TILE; }
+    const c2 = _ftCanvas.getContext('2d', { willReadFrequently: true }); c2.imageSmoothingQuality = 'high';
+    c2.drawImage(F.canvas, x, y, S, S, 0, 0, FOCUS_TILE, FOCUS_TILE);
+    let d; try { d = c2.getImageData(0, 0, FOCUS_TILE, FOCUS_TILE).data; } catch (e) { return null; }
+    const g = new Float32Array(FOCUS_TILE * FOCUS_TILE);
+    for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+    return blurMetric(g, FOCUS_TILE, FOCUS_TILE);
+  }
+  const s = Math.max(48, Math.min(size, FOCUS_TILE, F.w, F.h)) | 0;
   const x = Math.max(0, Math.min(F.w - s, Math.round(cx - s / 2))), y = Math.max(0, Math.min(F.h - s, Math.round(cy - s / 2)));
   let d; try { d = F.ctx.getImageData(x, y, s, s).data; } catch (e) { return null; }
   const g = new Float32Array(s * s);
@@ -6448,7 +6459,7 @@ function measureFocus(F, cw, ch, regions) {
     const fw = (r.maxX - r.minX) * k, fh = (r.maxY - r.minY) * k;
     let cx = (r.minX + r.maxX) / 2 * k, cy = (r.minY + r.maxY) / 2 * k;
     if (r.kps && r.kps.length >= 2) { cx = (r.kps[0][0] + r.kps[1][0]) / 2 * k; cy = (r.kps[0][1] + r.kps[1][1]) / 2 * k + fh * 0.12; }
-    const t = focusTile(F, cx, cy, Math.min(FOCUS_TILE, Math.max(64, Math.max(fw, fh) * 0.9)));
+    const t = focusTile(F, cx, cy, Math.max(64, Math.max(fw, fh) * 0.9), true);   // 臉很大時縮到 320 再量（看整張臉的眼睛、眉毛，不是一小塊皮膚）
     if (t && t[1] >= 40) { fb.push(t[0]); tiles.push(t); }
   }
   // 沒什麼邊緣的地方（天空、白牆）不準，不算；只看邊緣最多的幾塊裡最清楚的
@@ -6468,7 +6479,7 @@ const LM_FILES = {
   [LM_BASE + 'wasm/vision_wasm_internal.wasm']: [14936533, 'c17c385bfc0000852dacf350f92c19a0e4bc353c2e17d96a866259bc9f68fe8e'],
   [LM_MODEL]: [3758596, '64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff'],
 };
-const LM_CACHE = 'pickup-lm-v1', LM_MIN_FACE = 30, LM_MAX_FACES = 10, LM_CLOSED = 0.6;
+const LM_CACHE = 'pickup-lm-v1', LM_MIN_FACE = 44, LM_MAX_FACES = 10;   // 臉太小看不準眼睛，不看
 const lmState = { lm: null, loaded: false, loading: null, error: '', crop: null, ms: 0, runs: 0 };
 async function lmFetch(url, spec) {
   let cache = null; try { cache = await caches.open(LM_CACHE); const hit = await cache.match(url); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === spec[0]) return b; } } catch (e) {}
@@ -6527,7 +6538,7 @@ function lmAnalyzeFaces(canvas, regions) {
     const bs = res && res.faceBlendshapes && res.faceBlendshapes[0]; if (!bs) continue;
     const m = {}; for (const c of bs.categories) m[c.categoryName] = c.score;
     out.checked++;
-    if (Math.min(m.eyeBlinkLeft || 0, m.eyeBlinkRight || 0) >= LM_CLOSED) out.closed++;
+    { const bl = m.eyeBlinkLeft || 0, br = m.eyeBlinkRight || 0; if ((bl + br) / 2 >= 0.55 && Math.min(bl, br) >= 0.45) out.closed++; }   // 兩眼都閉才算（實測：閉眼 0.55～0.8，睜眼 0.3 以下）
     smileSum += ((m.mouthSmileLeft || 0) + (m.mouthSmileRight || 0)) / 2;
   }
   if (out.checked) out.smile = Math.round(smileSum / out.checked * 100) / 100;
